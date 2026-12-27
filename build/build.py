@@ -2,9 +2,9 @@ import base64, os, sys
 HERE=os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0,HERE)
 from lib import Doc
-import p1_css,p2_core,p3_quests,p4_notes,p5_cards,p6_settings,p7_app,p8_css,p8_notes,p8_more,p9_classes,p10_fam,p11_study,p12_docs,p13_noise,p14_mind,p15_python,p16_apps,p17_local,p18_planner,p19_mobile,p20_auth,p21_link,p22_findsignin,p23_email,p24_deskcloud,p25_emailonly,p27_autobackup,p28_nocloud
+import p1_css,p2_core,p3_quests,p4_notes,p5_cards,p6_settings,p7_app,p8_css,p8_notes,p8_more,p9_classes,p10_fam,p11_study,p12_docs,p13_noise,p14_mind,p15_python,p16_apps,p17_local,p18_planner,p19_mobile,p20_auth,p21_link,p22_findsignin,p23_email,p24_deskcloud,p25_emailonly,p27_autobackup,p28_nocloud,p29_accounts
 d=Doc(open(os.path.join(HERE,'original.html'),encoding='utf-8').read())
-for p in (p1_css,p2_core,p3_quests,p4_notes,p5_cards,p6_settings,p7_app,p8_notes,p8_more,p9_classes,p10_fam,p11_study,p12_docs,p13_noise,p14_mind,p15_python,p16_apps,p17_local,p18_planner,p19_mobile,p20_auth,p21_link,p22_findsignin,p23_email,p24_deskcloud,p25_emailonly,p27_autobackup,p28_nocloud): p.apply(d)
+for p in (p1_css,p2_core,p3_quests,p4_notes,p5_cards,p6_settings,p7_app,p8_notes,p8_more,p9_classes,p10_fam,p11_study,p12_docs,p13_noise,p14_mind,p15_python,p16_apps,p17_local,p18_planner,p19_mobile,p20_auth,p21_link,p22_findsignin,p23_email,p24_deskcloud,p25_emailonly,p27_autobackup,p28_nocloud,p29_accounts): p.apply(d)
 F=os.path.join(HERE,'fonts')+'/'
 fonts=[('CR OpenDyslexic','fontsource-opendyslexic-5.3.1','opendyslexic'),('CR Atkinson','fontsource-atkinson-hyperlegible-5.3.1','atkinson-hyperlegible'),('CR Lexend','fontsource-lexend-5.3.1','lexend')]
 css=['/* Fonts embedded so they work offline. OpenDyslexic, Atkinson Hyperlegible and Lexend are all under the SIL Open Font License 1.1. */']

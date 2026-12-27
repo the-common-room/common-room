@@ -12,7 +12,8 @@ Then commit and push, and GitHub Pages updates the live app.
 ## How the patches work
 - `lib.py` has `Doc.rep(old, new)`, which replaces text that must appear **exactly once**. If not, the build stops and says which patch failed.
 - `p1_css.py` … `p28_nocloud.py` each change one area: notes, flashcards, the timer, sign-in, backups and so on. `build.py` lists the order.
-- `p20`–`p25` once added cloud sign-in. `p28_nocloud` removes it again, because the app uses **no cloud service**.
+- `p20`–`p25` once added cloud sign-in. `p28_nocloud` removes it again, because the app doesn't use Supabase.
+- `p29_accounts.py` adds email accounts and the Sync page through Firebase. It stays off until `firebase.json` is filled in (see `FIREBASE_SETUP.md`).
 - `study_buddy.py` is the Python study buddy (runs in the browser through Pyodide).
 - `install_btn.html` is the "📲 Install app" button added to the web version.
 - `fonts/` holds the dyslexia-friendly fonts, which are embedded so they work offline (SIL Open Font License).

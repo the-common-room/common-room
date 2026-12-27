@@ -42,11 +42,12 @@
 ---
 
 ## 3. Firm decisions (don't undo these)
-- ❌ **No Supabase or any cloud service.** Cloud sign-in and sync were fully removed.
+- ❌ **No Supabase.** It was fully removed.
+- ✅ **Email accounts with sync, through Firebase** (changed 27 Dec 2026): everyone makes their own account and uses it on any device. Off until `build/firebase.json` is filled in; see `FIREBASE_SETUP.md`.
 - ❌ **No syncing to the Claude account.** The artifact's db/user capabilities stay off.
 - ❌ **No `config.js`.**
 - ✅ Push straight to the default branch, with **no pull requests**.
-- ✅ Nothing is sent anywhere. The only outside requests are for fonts.
+- ✅ Work is only sent online for people signed in to an account. Otherwise the only outside requests are for fonts.
 
 ---
 

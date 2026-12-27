@@ -1,5 +1,5 @@
-/* The Common Room: offline support. Version 20261226224313 */
-const CACHE = 'commonroom-20261226224313';
+/* The Common Room: offline support. Version 20261227214951 */
+const CACHE = 'commonroom-20261227214951';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('commonroom-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -7,7 +7,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.hostname.endsWith('supabase.co')) return; /* cloud sync always goes to the network */
+  if (/^(identitytoolkit|securetoken|firestore)\./.test(url.hostname)) return; /* accounts and sync always go to the network */
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('index.html', copy)); return r; }).catch(() => caches.match('index.html')));
     return;
